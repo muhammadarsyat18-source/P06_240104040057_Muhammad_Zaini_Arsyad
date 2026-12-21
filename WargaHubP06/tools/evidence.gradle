@@ -1,0 +1,6 @@
+// Jalankan hanya untuk pengambilan bukti pada emulator uji yang masih kosong.
+allprojects {
+    plugins.withId('com.android.application') {
+        android.sourceSets.androidTest.java.srcDir(rootProject.file('tools/evidence'))
+    }
+}

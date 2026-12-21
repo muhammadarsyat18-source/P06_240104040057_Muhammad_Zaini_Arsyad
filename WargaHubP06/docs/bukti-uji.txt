@@ -1,0 +1,147 @@
+WargaHub P06 | Muhammad Zaini Arsyad | TI24B | 16 Desember 2026 WITA
+APK debug 1.0 (1) WargaHubP06_Muhammad_Zaini_Arsyad_240104040057_debug.apk
+Commit sumber b643089e25732102380688fcab5695f613f31668
+SHA-256 APK awal untuk M01–M28 di API 37 ab050e3f2d94e29eb4f94161ad7da6a5fd4524b84965fb16e9cd69c7d2a19c62
+
+Verifikasi Gradle | assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
+BUILD SUCCESSFUL in 4s
+87 actionable tasks: 7 executed, 80 up-to-date
+0 errors, 3 warnings
+
+Hasil JVM | app/build/test-results/testDebugUnitTest
+name=id.antasari.p06.wargahub.ComposeHostTest tests=4 failures=0 errors=0 skipped=0
+  emptyFormShowsValidation
+  createEditDeleteThroughUi
+  fourTabsAndLogout
+  badLoginStaysOutsideProtectedPages
+name=id.antasari.p06.wargahub.PolicyAndValidationTest tests=5 failures=0 errors=0 skipped=0
+  validationBoundaries
+  passwordVerifierRejectsWrongPassword
+  ownershipAndRole
+  onlyStaffMayAdvance
+  editingNeedsOwnerAndNewStatus
+name=id.antasari.p06.wargahub.RepositoryTest tests=6 failures=0 errors=0 skipped=0
+  citizenCannotAdvanceAndStaffCannotRewriteContent
+  crudAndReopen
+  processedReportCannotBeEditedByOwner
+  anotherCitizenCannotReadEditOrDelete
+  invalidInputNeverWrites
+  logoutClosesRepositoryAndMissingIdIsSafe
+
+Eksperimen | minimum 4 karakter
+PolicyAndValidationTest > validationBoundaries FAILED
+    java.lang.AssertionError at PolicyAndValidationTest.kt:34
+
+Sebelum perbaikan | JVM
+at id.antasari.p06.wargahub.ComposeHostTest.createEditDeleteThroughUi(ComposeHostTest.kt:80)
+
+API 30 | percobaan awal
+id.antasari.p06.wargahub.NavigationUiTest:.
+Error in createEditDeleteThroughUi(id.antasari.p06.wargahub.NavigationUiTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at id.antasari.p06.wargahub.NavigationUiTest.waitTag(NavigationUiTest.kt:28)
+	at id.antasari.p06.wargahub.NavigationUiTest.createEditDeleteThroughUi(NavigationUiTest.kt:87)
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+API 30 | AndroidJUnitRunner setelah perbaikan
+id.antasari.p06.wargahub.NavigationUiTest:....
+
+Time: 26.336
+
+OK (4 tests)
+
+API 37 | AndroidJUnitRunner setelah perbaikan
+id.antasari.p06.wargahub.NavigationUiTest:....
+
+Time: 27.942
+
+OK (4 tests)
+
+Pengambilan bukti tambahan | start
+id.antasari.p06.wargahub.Evidence:.
+Time: 38.174
+OK (1 test)
+
+Pengambilan bukti tambahan | change
+id.antasari.p06.wargahub.Evidence:.
+Time: 25.85
+OK (1 test)
+
+Pengambilan bukti tambahan | roles
+id.antasari.p06.wargahub.Evidence:.
+Time: 33.65
+OK (1 test)
+
+JDB | ReportRepository.save
+> Set breakpoint id.antasari.p06.wargahub.data.ReportRepository$save$2:30
+> 
+Breakpoint hit: "thread=main", id.antasari.p06.wargahub.data.ReportRepository$save$2.invokeSuspend(), line=30 bci=74
+
+main[1]  u.role = "WARGA"
+main[1]  this.$id = 0
+main[1]  u.id = "warga-a"
+main[1] > 
+Step completed: "thread=main", id.antasari.p06.wargahub.data.ReportRepository$save$2.invokeSuspend(), line=31 bci=82
+
+main[1] >
+
+Kondisi setelah Force stop dan login kembali
+pid: b''
+[(1, 'warga-a', 'P06-A-001 revisi', 'SELESAI', 1797401803876), (3, 'warga-b', 'P06-B-001', 'BARU', 1797401864164), (4, 'warga-a', 'P06-A-003', 'BARU', 1797401967715)]
+
+Mode pesawat | hasil pembacaan Room selama percobaan
+mode 1 ['Active default network: none']
+double Simpan ke Perangkat 540 1920
+[(1, 'warga-a', 'P06-A-001 revisi', 'SELESAI', 1797401803876), (3, 'warga-b', 'P06-B-001', 'BARU', 1797401864164), (4, 'warga-a', 'P06-A-003', 'BARU', 1797401967715), (5, 'warga-a', 'P06-OFF-01', 'BARU', 1797402137955)]
+[(1, 'warga-a', 'P06-A-001 revisi', 'SELESAI', 1797401803876), (3, 'warga-b', 'P06-B-001', 'BARU', 1797401864164), (4, 'warga-a', 'P06-A-003', 'BARU', 1797401967715), (5, 'warga-a', 'P06-OFF-01 revisi', 'BARU', 1797402137955)]
+double Ya, hapus 750 1358
+[(1, 'warga-a', 'P06-A-001 revisi', 'SELESAI', 1797401803876), (3, 'warga-b', 'P06-B-001', 'BARU', 1797401864164), (4, 'warga-a', 'P06-A-003', 'BARU', 1797401967715)]
+double Ubah ke DIPROSES 540 1361
+[(1, 'warga-a', 'P06-A-001 revisi', 'SELESAI', 1797401803876), (3, 'warga-b', 'P06-B-001', 'BARU', 1797401864164), (4, 'warga-a', 'P06-A-003', 'DIPROSES', 1797401967715)]
+mode 1
+
+Preferensi aplikasi API 37
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+
+<map>
+
+    <boolean name="dark" value="true" />
+
+    <boolean name="newest" value="false" />
+
+    <boolean name="notifications" value="true" />
+
+</map>
+
+Logcat WargaHubP06 | jam emulator UTC
+12-16 06:16:26.798  4246  4246 D WargaHubP06: AUTH_REJECTED
+12-16 06:16:44.248  4246  4246 D WargaHubP06: SAVE_OK
+12-16 06:16:49.111  4246  4246 D WargaHubP06: SAVE_OK
+12-16 06:17:17.332  4467  4467 D WargaHubP06: SAVE_OK
+12-16 06:17:22.306  4467  4467 D WargaHubP06: ACTION_OK
+12-16 06:17:44.343  4560  4560 D WargaHubP06: SAVE_OK
+12-16 06:17:53.690  4560  4560 D WargaHubP06: ACTION_OK
+12-16 06:17:54.532  4560  4560 D WargaHubP06: ACTION_OK
+12-16 06:19:27.942  4702  4702 D WargaHubP06: SAVE_OK
+12-16 06:22:18.010  6358  6358 D WargaHubP06: SAVE_OK
+12-16 06:22:35.411  6358  6358 D WargaHubP06: SAVE_OK
+12-16 06:22:48.288  6358  6358 D WargaHubP06: ACTION_OK
+12-16 06:24:02.883  6358  6358 D WargaHubP06: ACTION_OK
+12-16 06:26:18.077  9072  9072 D WargaHubP06: SAVE_OK
+12-16 06:26:22.374  9072  9072 D WargaHubP06: SAVE_OK
+12-16 06:26:25.670  9072  9072 D WargaHubP06: ACTION_OK
+12-16 06:26:33.744  9072  9072 D WargaHubP06: AUTH_REJECTED
+
+16 Desember 2026 | Pemeriksaan setelah penggantian akun demo
+APK terkini pada emulator API 37 dan dalam paket | SHA-256 2f7bac5734d1d5c70f4f69b0a5971d034e64ea6d6559d711b8a81066a6d82315
+Gradle --offline assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug
+BUILD SUCCESSFUL in 30s
+87 actionable tasks: 22 executed, 65 up-to-date
+ComposeHostTest 4/4, PolicyAndValidationTest 5/5, RepositoryTest 6/6
+Lint 0 errors, 3 warnings
+P06_Zaini37 | adb install -r | Success
+ID sebelum dan sesudah pemasangan | 1, 3, 4, 7
+Login Nadia | Beranda dan rincian | UJI-NURKHOLIS-01 | ID 7 | BARU
